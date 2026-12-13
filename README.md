@@ -34,6 +34,18 @@ uv run atlas           # start chatting
 Settings and data live in `~/.atlas` (`%LOCALAPPDATA%\atlas` on Windows). If
 `HERMES_HOME` is set in your environment, Atlas uses that folder instead.
 
+## Things to try
+
+Type a request in plain English at the prompt:
+
+- "Explain Java inheritance with a small example."
+- "Make a simple to-do app in a new folder called practice."
+- "List the files in this folder and tell me what each one is."
+- "Every morning at 9, give me a short tech news summary." (needs the gateway running)
+
+`/help` lists the commands and `/model` chooses your AI provider. Atlas can run commands
+on your computer, so read approval prompts before accepting them.
+
 ## Status
 
 - `atlas update` and `atlas uninstall` are turned off. Update with git; uninstall by
