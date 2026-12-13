@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas: an AI agent for your terminal</title>
+<meta name="description" content="Atlas is an open-source AI agent that runs in your terminal and chat apps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--sea:#141a2e;--deck:#1e2742;--gold:#ffd700;--bronze:#cd7f32;--paper:#fff8dc;--mist:#b4bbd4}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--sea);color:var(--paper);font:18px/1.6 "Bricolage Grotesque",system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+a{color:var(--gold);text-underline-offset:4px}
+a:focus-visible,pre:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+header{padding:64px 0 48px}
+h1{font-size:clamp(72px,17vw,200px);line-height:.85;letter-spacing:-.04em;font-weight:700;
+  background:linear-gradient(var(--gold) 35%,var(--bronze));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+.lead{font-size:clamp(22px,3vw,30px);line-height:1.35;max-width:24ch;margin:24px 0 32px}
+.actions{display:flex;flex-wrap:wrap;gap:24px;align-items:center}
+.button{background:var(--gold);color:var(--sea);padding:12px 22px;font-weight:700;text-decoration:none;border-radius:4px}
+pre,.term{font:15px/1.7 "IBM Plex Mono",Consolas,monospace}
+.term{background:#0d1222;border:1px solid var(--bronze);border-radius:10px;padding:24px;margin-bottom:72px}
+.term p{margin-bottom:12px}
+.you::before{content:"❯ ";color:var(--bronze)}
+.who{color:var(--gold);font-weight:600}
+.run{color:var(--mist)}
+section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px;padding:56px 0;border-top:1px solid #35406a}
+h2{font-size:30px;line-height:1.2}
+ul{list-style:none}
+li{padding:8px 0}
+li b{display:block;color:var(--gold)}
+li span{color:var(--mist)}
+pre{background:#0d1222;border-radius:8px;padding:20px;overflow-x:auto;margin-bottom:16px}
+.note{color:var(--mist)}
+footer{border-top:1px solid #35406a;padding:32px 0 56px;color:var(--mist);font-size:16px}
+@media (max-width:720px){section{grid-template-columns:minmax(0,1fr);gap:16px}header{padding-top:40px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Atlas</h1>
+  <p class="lead">An AI agent that lives in your terminal and gets things done on your computer.</p>
+  <div class="actions">
+    <a class="button" href="#run">Run Atlas</a>
+    <a href="https://github.com/Harsh0675/Atlas">View the code on GitHub</a>
+  </div>
+</header>
+
+<main>
+<div class="term" aria-label="Example Atlas session">
+  <p class="you">what time is it?</p>
+  <p class="run">$ date '+%I:%M %p %Z' &nbsp; 2.9s</p>
+  <p><span class="who">◉ Atlas</span><br>It’s 2:45 PM IST.</p>
+</div>
+
+<section>
+  <h2>What it can do</h2>
+  <ul>
+    <li><b>Work on your files and run commands</b><span>Ask in plain English and watch each step.</span></li>
+    <li><b>Remember</b><span>It keeps memory across sessions and lets you search past chats.</span></li>
+    <li><b>Reuse skills</b><span>It saves ways of doing a task and uses them again.</span></li>
+    <li><b>Answer in chat apps</b><span>Telegram, Discord, Slack, WhatsApp and Signal.</span></li>
+    <li><b>Run on a schedule</b><span>Recurring tasks, while the gateway is running.</span></li>
+    <li><b>Use your choice of model</b><span>Many providers, including your own endpoint.</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Things to ask it</h2>
+  <ul>
+    <li>Explain Java inheritance with a small example.</li>
+    <li>Make a simple to-do app in a new folder called practice.</li>
+    <li>List the files in this folder and tell me what each one is.</li>
+    <li>Every morning at 9, give me a short tech news summary.</li>
+  </ul>
+</section>
+
+<section id="run">
+  <h2>Run Atlas</h2>
+  <div>
+    <p>You need Git, Python 3.14 and <a href="https://docs.astral.sh/uv/">uv</a>.</p>
+<pre tabindex="0">git clone -c core.longpaths=true https://github.com/Harsh0675/Atlas
+cd Atlas
+uv sync --locked
+uv run atlas setup
+uv run atlas</pre>
+    <p class="note">Atlas can run commands on your computer, so read each approval prompt before accepting it. Run it from source; desktop and mobile apps are not supported.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  A project by <a href="https://github.com/Harsh0675">Harsh Nagar</a>. MIT licensed; see the
+  <a href="https://github.com/Harsh0675/Atlas/blob/main/LICENSE">license and copyright notices</a>.
+</footer>
+</div>
+</body>
+</html>
