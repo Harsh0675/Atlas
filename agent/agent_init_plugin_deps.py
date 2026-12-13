@@ -21,7 +21,7 @@ def warn_dependency_blocked_plugins(say=None) -> None:
     """Name each user-installed plugin that ran while its declared requirements are not importable
     here, plus the repair. A log line alone left the plugin silently off or silently broken: the
     console only shows warnings with ``--verbose``. Bundled plugins install through Hermes's own
-    extras, which ``hermes pm repair`` does not pick, so they keep the log line only. ``say`` is None
+    extras, which ``atlas pm repair`` does not pick, so they keep the log line only. ``say`` is None
     for a turn nobody watches (cron, curator, a background fork): it logs under its own key and leaves
     the notice for the next watched turn. The gateway builds an agent per message, so a plugin already
     warned about is not re-checked."""

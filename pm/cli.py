@@ -348,7 +348,7 @@ def _install_python_environments(extras: list[str], *, sync: bool, test_environm
 def cmd_install(args) -> int:
     from pm.defaults import canonical_default_name
 
-    # Old install logs print `hermes pm install agent-browser` as the browser opt-back-in.
+    # Old install logs print `atlas pm install agent-browser` as the browser opt-back-in.
     args.names = [canonical_default_name(name) for name in args.names or ()]
     cross_target = getattr(args, "target", None)
     # Source-install launchers require the store interpreter, even though
@@ -817,7 +817,7 @@ def _refresh_pnpm_lock() -> int:
 
 
 def cmd_update(args) -> int:
-    """`hermes pm update [names...] [--check] [--target T] [--skip-target T] [--uv] [--pnpm] [--termux]`.
+    """`atlas pm update [names...] [--check] [--target T] [--skip-target T] [--uv] [--pnpm] [--termux]`.
 
     Resolve each package's latest via its own latest_versions() hook,
     intersect across targets, and (real mode) re-pin the lockfile + install
@@ -999,7 +999,7 @@ def cmd_environment(args) -> int:
     import pm
 
     if bool(args.extra) == bool(args.requirement):
-        print("hermes pm environment: pass --extra or --requirement (not both)", file=sys.stderr)
+        print("atlas pm environment: pass --extra or --requirement (not both)", file=sys.stderr)
         return 2
     # stdout carries only the interpreter path, for PY=$(hermes pm environment ...);
     # progress from PM and its uv children goes to stderr at both levels.
@@ -1011,7 +1011,7 @@ def cmd_environment(args) -> int:
             requirements = _extra_requirements(repo_root(), args.extra) if args.extra else args.requirement
             python = pm.ensure_environment(args.name, requirements, explicit=True)
     except (InstallError, ValueError) as exc:
-        print(f"hermes pm environment: {exc}", file=sys.stderr)
+        print(f"atlas pm environment: {exc}", file=sys.stderr)
         return 1
     finally:
         sys.stdout.flush()

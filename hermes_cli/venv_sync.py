@@ -135,10 +135,10 @@ def sync(project_root: Path | None = None, *, check: bool = False) -> dict:
 def collect_superseded_generations(project_root: Path) -> None:
     """Collect what a publish just superseded, as the Docker boot already does.
 
-    Without this only a manual `hermes pm gc` reclaimed old environments. Safe
+    Without this only a manual `atlas pm gc` reclaimed old environments. Safe
     right after a sync: the collectors skip leased, selected and day-young
     generations and yield to any in-flight install instead of waiting.
-    Every successful sync (launch, update, `hermes pm repair`) passes here, so it also drops a
+    Every successful sync (launch, update, `atlas pm repair`) passes here, so it also drops a
     failed-sync record the sync just answered.
     """
     import logging

@@ -408,7 +408,7 @@ def _check_manifest_v2(report: DoctorReport, manifest: Any) -> None:
             report.error(
                 "Unsatisfied Python requirements in this runtime: " + ", ".join(missing)
                 + " — install and enable the plugin with atlas plugins. "
-                "For an enabled plugin, run hermes pm repair, then restart Atlas.")
+                "For an enabled plugin, run atlas pm repair, then restart Atlas.")
 
     schema = getattr(manifest, "config_schema", {}) or {}
     if schema:

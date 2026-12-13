@@ -175,9 +175,9 @@ class Package:
 
     def latest_versions(self, target: str, locked: Optional[str] = None) -> list[str]:
         """Newest-first candidate versions for `target` — the "how do I find
-        latest" hook for `hermes pm update`. Empty list = this package has
+        latest" hook for `atlas pm update`. Empty list = this package has
         no auto-update source (chromium is bumped by hand with
-        `hermes pm lock --bump`; venv is a state).
+        `atlas pm lock --bump`; venv is a state).
 
         Subclasses resolve their upstream's real release index here; the
         update driver intersects across targets (per version_style) and

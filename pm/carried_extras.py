@@ -5,7 +5,7 @@ feature that worked keeps working. The user did not ask for them in this sync, a
 graph builds them for a different interpreter. One that no longer builds (a native sdist whose
 toolchain is missing) must not fail the update: it is left out, recorded beside the dependency
 facts so a later scan of the old venv does not carry it again, and reported with the command
-that adds it back. ``hermes pm install --extra NAME`` is an explicit request: it clears the
+that adds it back. ``atlas pm install --extra NAME`` is an explicit request: it clears the
 record, and if the extra still does not build it fails loudly. Only a carried extra is left
 out this way; core and requested extras that fail still fail the sync.
 """

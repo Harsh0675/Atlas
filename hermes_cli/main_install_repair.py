@@ -302,7 +302,7 @@ def _install_configured_features_missing_deps(project_root: Path) -> None:
     missing = _configured_features_missing_deps()
     if not missing:
         return
-    # `hermes pm install --without NAME` outranks a platform still left in config.
+    # `atlas pm install --without NAME` outranks a platform still left in config.
     declared = set(declared_extras(project_root)) - declined_extras(project_root)
     extras = sorted({extra for *_, name in missing
                      if (extra := name.replace("_", "-")) in declared and extra_supported(extra)})

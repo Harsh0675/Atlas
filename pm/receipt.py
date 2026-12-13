@@ -7,7 +7,7 @@ shared lock (``.pm-write.lock``) and one atomic writer/rotator.
 
 Two pointer files separate general PM status from update history:
 - ``latest.json`` — the newest operation of ANY kind (PM sync, plugin check,
-  ``pm update``, or ``hermes update``), read by ``hermes pm status`` and
+  ``pm update``, or ``hermes update``), read by ``atlas pm status`` and
   Desktop ``hermes:sync-status``.
 - ``latest-update.json`` — the newest ``hermes update`` receipt ONLY, read by
   the dashboard, fleet catch-up, and serve-obligation readers. PM syncs and
@@ -370,7 +370,7 @@ def publish_receipt(
 
 def latest() -> Optional[dict[str, Any]]:
     """The newest receipt (any kind) — the reader surface for
-    ``hermes pm status`` + the desktop. Pure read: never creates the
+    ``atlas pm status`` + the desktop. Pure read: never creates the
     receipts dir."""
     return read_receipt_file(_receipt_dir() / LATEST_FILENAME)
 

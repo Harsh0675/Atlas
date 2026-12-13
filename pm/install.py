@@ -278,7 +278,7 @@ def _discard_entry(store: Store, entry_name: str) -> None:
     as broken (#124807). Windows still allows renaming a tree with mapped
     images, so it moves to a `.reclaim-*` name: its slot is free for the next
     publish, no restore ever picks it up, and the next install or
-    `hermes pm gc` deletes it once the hold is gone.
+    `atlas pm gc` deletes it once the hold is gone.
     """
     import uuid
 
@@ -658,7 +658,7 @@ def ensure(
     _operation: _InstallOperation | None = None,
 ) -> Runner:
     """``explicit`` marks a deliberate install command (`hermes pm
-    install`, `hermes pm bundle`) — those ARE the remedy the lazy-install
+    install`, `atlas pm bundle`) — those ARE the remedy the lazy-install
     policy names, so the policy does not apply to them.
 
     ``verify`` re-hashes an already-recorded entry and repairs it when the
@@ -793,7 +793,7 @@ def _still_declared(package, recorded: list[str]) -> list[str]:
 
 def _carried(package, recorded: list[str]) -> list[str]:
     """The recorded extras a sync carries forward: still declared and not dropped by the user
-    (`hermes pm install --without NAME`). An explicit request still enables a declined extra."""
+    (`atlas pm install --without NAME`). An explicit request still enables a declined extra."""
     from pm.extras import declined_extras
 
     refused = declined_extras(package.project_root())
@@ -969,7 +969,7 @@ def _without_new_declines(package, extras: Optional[list[str]], automatic) -> Op
 
     An automatic entry (configured-platform repair, the main-era venv carry, a container's shipped
     baseline) was chosen before this sync took the lock, from a decline record a concurrent
-    `hermes pm install --without NAME` may since have changed; only the lock-held read counts.
+    `atlas pm install --without NAME` may since have changed; only the lock-held read counts.
     """
     if not extras or not automatic:
         return extras
@@ -981,7 +981,7 @@ def _without_new_declines(package, extras: Optional[list[str]], automatic) -> Op
 
 
 def decline_extras(names: list[str]) -> None:
-    """Record ``hermes pm install --without NAME`` for extras, under the dependency lock: an
+    """Record ``atlas pm install --without NAME`` for extras, under the dependency lock: an
     in-flight `--extra NAME` sync clears its decline before releasing it, so an unlocked write
     landing mid-sync would be erased."""
     if not names:
@@ -1087,7 +1087,7 @@ def sync_venv(extras: Optional[list[str]] = None, *, explicit: bool = False,
     the installed state (one ledger); no-op when the stamp already matches.
     ``repair`` restores the recorded dependency graph into a fresh generation,
     bypassing both that shortcut and config discovery. It cannot add features.
-    ``explicit`` marks a deliberate install command (`hermes pm install`,
+    ``explicit`` marks a deliberate install command (`atlas pm install`,
     `hermes update`) — those are the remedy the lazy-install policy points
     at, so the policy does not apply to them. ``plugins`` names the one
     source of plugin members (see pm.plugin_inputs); None discovers them from config.

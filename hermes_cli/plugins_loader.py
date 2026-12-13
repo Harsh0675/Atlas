@@ -645,7 +645,7 @@ class PluginLoaderMixin:
         else:
             logger.warning(
                 "Plugin %s declares Python dependencies that are not "
-                "installed: %s. For an enabled plugin, run hermes pm repair, "
+                "installed: %s. For an enabled plugin, run atlas pm repair, "
                 "then restart Atlas. Discovery does not install dependencies.",
                 key, ", ".join(missing),
             )

@@ -554,7 +554,7 @@ def _admit_and_save_plugin_sets(
             plugin=plugin, settled=settled,
         )
     except DependencyConflict as exc:
-        # `hermes pm install` cannot fix a conflict, so the retry hint below would mislead here.
+        # `atlas pm install` cannot fix a conflict, so the retry hint below would mislead here.
         if console is not None:
             console.print(f"[red]✗[/red] {escape(str(exc))}")
             console.print("[dim]config.yaml and the active environment are unchanged.[/dim]")
@@ -564,7 +564,7 @@ def _admit_and_save_plugin_sets(
             from pm.nix_admission import nix_package
 
             console.print(f"[red]✗[/red] {action} refused: {exc}")
-            # A Nix refusal names its own remedy; `hermes pm install` cannot add to the package.
+            # A Nix refusal names its own remedy; `atlas pm install` cannot add to the package.
             retry = "" if nix_package() is not None else " Run `atlas pm install` to resolve dependencies, then retry."
             console.print(f"[dim]config.yaml and the active environment are unchanged.{retry}[/dim]")
         raise
